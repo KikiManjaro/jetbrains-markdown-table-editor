@@ -1,0 +1,5 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- reserved for future Markdown PSI integration -->
+    </extensions>
+</idea-plugin>

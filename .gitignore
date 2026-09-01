@@ -1,0 +1,12 @@
+.gradle/
+build/
+out/
+.idea/
+*.iml
+*.ipr
+*.iws
+.chain.crt
+.private.pem
+.private.der
+gradle.properties.local
+.DS_Store

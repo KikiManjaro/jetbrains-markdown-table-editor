@@ -1,0 +1,60 @@
+<idea-plugin>
+    <id>com.kikimanjaro.markdowntable</id>
+    <name>Markdown Table Editor — Beautiful</name>
+    <vendor email="kiki@manjaro.dev" url="https://github.com/KikiManjaro">KikiManjaro</vendor>
+
+    <description><![CDATA[
+    <p><b>Beautiful Markdown Table Editor</b> — edit tables like a spreadsheet, not like ASCII art.</p>
+    <p>Place your caret inside any GFM table and hit <code>Alt+Shift+T</code> to open a visual grid editor: add/remove/move rows & columns, toggle alignment per column, and apply — the table is rewritten cleanly padded and aligned, without touching the rest of your document.</p>
+    <ul>
+        <li>✨ Visual grid editor — striped rows, header styling, keyboard nav</li>
+        <li>↔️ Per-column alignment: left / center / right</li>
+        <li>➕ Row/col ops: add, insert, duplicate, delete, move</li>
+        <li>🧹 One-click format & normalize</li>
+        <li>➕ Insert new table at caret</li>
+        <li>🎯 Smart GFM detection — ignores code fences</li>
+    </ul>
+    <p>Shortcuts: <code>Alt+Shift+T</code> Edit · <code>Alt+Shift+F</code> Format · <code>Alt+Shift+N</code> Insert</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+    <!-- optional: enhances detection when Markdown plugin is present -->
+    <depends optional="true" config-file="optional-markdown.xml">org.intellij.plugins.markdown</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="Markdown Table Editor" displayType="BALLOON"/>
+        <intentionAction>
+            <className>com.kikimanjaro.markdowntable.intention.EditTableIntention</className>
+            <category>Markdown Table</category>
+            <descriptionDirectoryName>Markdown Table</descriptionDirectoryName>
+        </intentionAction>
+        <intentionAction>
+            <className>com.kikimanjaro.markdowntable.intention.FormatTableIntention</className>
+            <category>Markdown Table</category>
+            <descriptionDirectoryName>Markdown Table</descriptionDirectoryName>
+        </intentionAction>
+    </extensions>
+
+    <actions>
+        <group id="MarkdownTable.Group" text="Markdown Table" popup="true" icon="/META-INF/icons/table.svg">
+            <action id="MarkdownTable.EditTable" class="com.kikimanjaro.markdowntable.action.EditTableAction"
+                    text="Edit Table Visually…" description="Open visual editor for the table at caret" icon="/META-INF/icons/table.svg">
+                <keyboard-shortcut keymap="$default" first-keystroke="alt shift T"/>
+                <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+                <add-to-group group-id="ToolsMenu" anchor="last"/>
+            </action>
+            <action id="MarkdownTable.FormatTable" class="com.kikimanjaro.markdowntable.action.FormatTableAction"
+                    text="Format / Normalize Table" description="Normalize and align the markdown table at caret">
+                <keyboard-shortcut keymap="$default" first-keystroke="alt shift F"/>
+                <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            </action>
+            <action id="MarkdownTable.InsertTable" class="com.kikimanjaro.markdowntable.action.InsertTableAction"
+                    text="Insert New Table…" description="Insert a new markdown table at caret">
+                <keyboard-shortcut keymap="$default" first-keystroke="alt shift N"/>
+                <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+                <add-to-group group-id="ToolsMenu" anchor="last"/>
+            </action>
+        </group>
+    </actions>
+</idea-plugin>
