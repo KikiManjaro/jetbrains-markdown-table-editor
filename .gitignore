@@ -10,3 +10,4 @@ out/
 .private.der
 gradle.properties.local
 .DS_Store
+.intellijPlatform/
