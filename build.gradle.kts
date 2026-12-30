@@ -28,7 +28,7 @@ kotlin { jvmToolchain(21) }
 
 intellijPlatform {
     pluginConfiguration {
-        name = "Markdown Table Editor — Beautiful"
+        name = "Markdown Table Editor - Beautiful"
         version = project.version.toString()
         description = """
             Beautiful visual editor for Markdown tables. Edit tables like a spreadsheet — not like ASCII art.<br/>
