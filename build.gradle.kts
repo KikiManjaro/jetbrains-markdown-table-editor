@@ -55,7 +55,7 @@ intellijPlatform {
         privateKey = providers.environmentVariable("PRIVATE_KEY")
         password = providers.environmentVariable("PRIVATE_KEY_PASSWORD")
     }
-    pluginVerification { ides { recommended() } }
+    pluginVerification { ides { create("IC", "2024.2") } }
 }
 
 tasks {
