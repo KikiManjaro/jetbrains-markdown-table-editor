@@ -38,6 +38,9 @@ class TableGridPanel(initial: MarkdownTable) {
     fun moveRow(delta: Int) { val r = selectedRow(); if (r >= 0) model.moveRow(r, delta) }
     fun sortByColumn(asc: Boolean) { val c = selectedColumn().takeIf { it >= 0 } ?: 0; model.sortByColumn(c, asc) }
 
+    /** Replaces the whole grid content with [rows]; the first row is shown as the header. */
+    fun setData(rows: List<List<String>>) { model.setData(rows) }
+
     private fun selectedRow(): Int = table.selectedRow
     private fun selectedColumn(): Int = table.selectedColumn
 
@@ -79,6 +82,16 @@ class TableGridPanel(initial: MarkdownTable) {
             if (from in data.indices && to in data.indices && from != 0 && to != 0) {
                 val tmp = data[from]; data[from] = data[to]; data[to] = tmp; fireTableDataChanged()
             }
+        }
+        fun setData(rows: List<List<String>>) {
+            data.clear()
+            if (rows.isEmpty()) {
+                data.add(mutableListOf(""))
+            } else {
+                for (r in rows) data.add(r.toMutableList())
+            }
+            normalizeWidths()
+            fireTableStructureChanged()
         }
         fun sortByColumn(col: Int, asc: Boolean) {
             if (data.size <= 2) return

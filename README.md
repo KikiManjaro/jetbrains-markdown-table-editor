@@ -24,6 +24,7 @@ Markdown tables are painful. Pipes, dashes, alignment colons, padding — one ed
 | **Visual Grid Editor** | Double-click-like experience: click any table, get a spreadsheet grid |
 | **Rows & Columns** | Add / Insert / Remove / Duplicate / Move Up-Down / Left-Right |
 | **Alignment** | Per-column Left / Center / Right — live preview with `:` markers |
+| **Spreadsheet Clipboard** | Paste from Excel / LibreOffice / Google Sheets (auto-detected TSV or CSV) and copy the table as CSV back to a spreadsheet |
 | **Auto-Format** | Normalize existing tables: pad cells, align pipes, fix separators |
 | **Insert Table** | `Alt+Insert` → choose rows × cols, headers, alignment — inserts at caret |
 | **Smart Detection** | Only activates inside GFM tables; ignores code fences |
@@ -100,6 +101,7 @@ src/main/kotlin/com/kikimanjaro/markdowntable/
   model/      → MarkdownTable, TableAlignment
   parser/     → MarkdownTableParser, MarkdownTableDetector
   formatter/  → MarkdownTableFormatter
+  clipboard/  → TableClipboardCodec (CSV/TSV import and export)
   editor/     → TableEditorDialog, TableGridPanel
   action/     → EditTableAction, FormatTableAction, InsertTableAction
   intention/  → TableIntention

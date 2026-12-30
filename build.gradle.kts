@@ -19,6 +19,9 @@ dependencies {
         create("IC", "2024.2")
         bundledPlugin("com.intellij.java")
     }
+    testImplementation(kotlin("test-junit5"))
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
 }
 
 kotlin { jvmToolchain(21) }
@@ -56,6 +59,7 @@ intellijPlatform {
 }
 
 tasks {
+    test { useJUnitPlatform() }
     withType<JavaCompile> { sourceCompatibility = "21"; targetCompatibility = "21" }
     withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
         compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
