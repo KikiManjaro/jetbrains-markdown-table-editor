@@ -19,13 +19,16 @@ dependencies {
         create("IC", "2024.2")
         bundledPlugin("com.intellij.java")
     }
+    testImplementation(kotlin("test-junit5"))
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
 }
 
 kotlin { jvmToolchain(21) }
 
 intellijPlatform {
     pluginConfiguration {
-        name = "Markdown Table Editor — Beautiful"
+        name = "Markdown Table Editor - Beautiful"
         version = project.version.toString()
         description = """
             Beautiful visual editor for Markdown tables. Edit tables like a spreadsheet — not like ASCII art.<br/>
@@ -52,10 +55,11 @@ intellijPlatform {
         privateKey = providers.environmentVariable("PRIVATE_KEY")
         password = providers.environmentVariable("PRIVATE_KEY_PASSWORD")
     }
-    pluginVerification { ides { recommended() } }
+    pluginVerification { ides { ide("IC", "2024.2") } }
 }
 
 tasks {
+    test { useJUnitPlatform() }
     withType<JavaCompile> { sourceCompatibility = "21"; targetCompatibility = "21" }
     withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
         compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)

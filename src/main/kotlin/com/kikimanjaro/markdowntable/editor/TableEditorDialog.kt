@@ -6,6 +6,7 @@ import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.DialogWrapper
 import com.intellij.ui.components.JBScrollPane
 import com.intellij.util.ui.JBUI
+import com.kikimanjaro.markdowntable.clipboard.TableClipboardCodec
 import com.kikimanjaro.markdowntable.formatter.MarkdownTableFormatter
 import com.kikimanjaro.markdowntable.model.MarkdownTable
 import com.kikimanjaro.markdowntable.model.TableAlignment
@@ -14,6 +15,9 @@ import com.intellij.openapi.util.TextRange
 import java.awt.BorderLayout
 import java.awt.Dimension
 import java.awt.FlowLayout
+import java.awt.Toolkit
+import java.awt.datatransfer.DataFlavor
+import java.awt.datatransfer.StringSelection
 import javax.swing.*
 
 class TableEditorDialog(
@@ -96,6 +100,15 @@ class TableEditorDialog(
         toolbar.add(makeBtn("Delete Col", "Delete selected column") { gridPanel.deleteColumn(); syncTableFromGrid(); rebuildAlignmentBar() })
         toolbar.addSeparator()
         toolbar.add(makeBtn("Sort A→Z", "Sort by selected column") { gridPanel.sortByColumn(true); syncTableFromGrid() })
+        toolbar.addSeparator()
+        toolbar.add(makeBtn(
+            "Coller Excel/CSV",
+            "Remplace tout le contenu de la grille par le presse-papiers (Excel, LibreOffice, Google Sheets, CSV/TSV). Aucune confirmation n'est demandee."
+        ) { pasteFromClipboard() })
+        toolbar.add(makeBtn(
+            "Copier CSV",
+            "Copie la table courante au format CSV dans le presse-papiers pour la recoller dans un tableur."
+        ) { copyToClipboard() })
 
         root.add(toolbar, BorderLayout.NORTH)
 
@@ -132,6 +145,34 @@ class TableEditorDialog(
 
     private fun syncTableFromGrid() {
         table = gridPanel.toMarkdownTable(table.alignments)
+    }
+
+    private fun pasteFromClipboard() {
+        val text = try {
+            Toolkit.getDefaultToolkit().systemClipboard.getData(DataFlavor.stringFlavor) as? String
+        } catch (e: Exception) {
+            null
+        }
+        if (text.isNullOrEmpty()) return
+        val cells = TableClipboardCodec.parse(text)
+        if (cells.isEmpty()) return
+        val imported = TableClipboardCodec.fromCells(cells, table)
+        gridPanel.setData(listOf(imported.headers) + imported.rows)
+        table = imported
+        rebuildAlignmentBar()
+        syncTableFromGrid()
+        gridPanel.table.toolTipText =
+            "Grille remplacee par le presse-papiers : ${imported.headers.size} colonnes, ${imported.rows.size} lignes de donnees"
+    }
+
+    private fun copyToClipboard() {
+        val current = gridPanel.toMarkdownTable(table.alignments)
+        val csv = TableClipboardCodec.formatCsv(current)
+        try {
+            Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(csv), null)
+        } catch (e: Exception) {
+            // Clipboard unavailable: leave the table unchanged.
+        }
     }
 
     override fun doOKAction() {
